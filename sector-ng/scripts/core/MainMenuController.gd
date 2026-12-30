@@ -89,9 +89,7 @@ func _process(delta: float) -> void:
 		return
 	var dt := minf(0.05, delta)
 	kb_time += dt
-	_apply_ken_burns(bg_art_a, kb_time)
 	if scene_fading:
-		_apply_ken_burns(bg_art_b, scene_fade_t)
 		scene_fade_t += dt
 		var t := clampf(scene_fade_t / SCENE_FADE_SEC, 0.0, 1.0)
 		bg_art_b.modulate.a = t
@@ -100,12 +98,16 @@ func _process(delta: float) -> void:
 			bg_art_a.texture = bg_art_b.texture
 			bg_art_a.modulate.a = 1.0
 			bg_art_b.visible = false
-			kb_time = scene_fade_t
 			_update_scene_label()
 	else:
 		scene_timer += dt
 		if bg_textures.size() > 1 and scene_timer >= SCENE_HOLD_SEC:
 			_cycle_lobby_scene()
+	# Keep both layers on the exact same rock-steady GPU scale transform (zero layout snapping/jitter)
+	var zoom := 1.02 + sin(kb_time * 0.16) * 0.015
+	bg_art_a.scale = Vector2(zoom, zoom)
+	if scene_fading:
+		bg_art_b.scale = Vector2(zoom, zoom)
 
 func _cycle_lobby_scene() -> void:
 	if bg_textures.size() <= 1:
@@ -135,14 +137,16 @@ func _update_scene_label() -> void:
 	if scene_lbl and scene_idx >= 0 and scene_idx < LOBBY_SCENES.size():
 		scene_lbl.text = LOBBY_SCENES[scene_idx]["label"]
 
-func _apply_ken_burns(tr: TextureRect, t: float) -> void:
+func _apply_ken_burns(tr: TextureRect, _t: float) -> void:
 	if tr == null:
 		return
 	var vp := get_viewport_rect().size
-	var zoom := 1.03 + sin(t * 0.14) * 0.03
-	var pan_x := sin(t * 0.11) * 14.0
-	tr.size = vp * zoom
-	tr.position = (vp - tr.size) * 0.5 + Vector2(pan_x, 0.0)
+	tr.position = Vector2.ZERO
+	tr.size = vp
+	tr.pivot_offset = vp * 0.5
+	tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var zoom := 1.02 + sin(kb_time * 0.16) * 0.015
+	tr.scale = Vector2(zoom, zoom)
 
 func _sync_layout() -> void:
 	var vp := get_viewport_rect().size
@@ -243,12 +247,14 @@ func _build_main_menu() -> void:
 	bg_art_a = TextureRect.new()
 	bg_art_a.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg_art_a.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg_art_a.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	bg_art_a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	menu_layer.add_child(bg_art_a)
 
 	bg_art_b = TextureRect.new()
 	bg_art_b.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg_art_b.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg_art_b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	bg_art_b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_art_b.visible = false
 	menu_layer.add_child(bg_art_b)

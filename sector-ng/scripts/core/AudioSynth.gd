@@ -74,6 +74,16 @@ func apply_audio_settings(master_vol: float, sfx_vol: float, rain_vol: float, mu
 	if rain_player:
 		rain_player.volume_db = -72.0 if rain_gain <= 0.01 else rain_base_db + linear_to_db(rain_gain)
 
+func stop_all() -> void:
+	if rain_player:
+		rain_player.stop()
+	for p in sfx_players:
+		if p:
+			p.stop()
+	var bus := AudioServer.get_bus_index("Master")
+	if bus >= 0:
+		AudioServer.set_bus_mute(bus, true)
+
 func play_step(mode: String) -> void:
 	if mode == "crouch":
 		_play(s_step_soft, -16.0, randf_range(0.92, 1.08))

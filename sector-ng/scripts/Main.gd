@@ -166,13 +166,26 @@ func _ready() -> void:
 			hud.main_menu.notify_session_saved("Error al guardar la sesion")
 	)
 	hud.main_menu.return_menu_requested.connect(_return_to_main_menu)
-	hud.main_menu.quit_requested.connect(func(): get_tree().quit())
+	hud.main_menu.quit_requested.connect(_quit_cleanly)
 
 	settings = SaveManager.load_settings()
 	_apply_settings(settings)
 
 	_spawn_enemies()
 	hud.show_main_menu(SaveManager.list_sessions(), settings)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_quit_cleanly()
+
+func _quit_cleanly() -> void:
+	set_process(false)
+	set_physics_process(false)
+	if mode == "playing":
+		_save_current_session()
+	if audio:
+		audio.stop_all()
+	get_tree().quit(0)
 
 func _build_player() -> void:
 	player_body = CharacterBody3D.new()

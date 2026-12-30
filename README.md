@@ -7,10 +7,10 @@ Motor: Godot Engine 4.8.
 
 ## Cómo ejecutar
 
-- **Jugar:** abre `jugar_sector_ng.bat`
-- **Abrir en el editor:** abre `abrir_editor_sector_ng.bat`
+- **Jugar:** abre `SECTOR NG.exe` (incluye el icono oficial del juego).
+- **Abrir en el editor:** ejecuta `herramientas/abrir-editor.bat`.
 
-(Nota: los archivos `project.godot` y `.godot/` dentro de `sector-ng/` conservan esos nombres porque son obligatorios para que Godot Engine reconozca el proyecto.)
+(Nota: los archivos `project.godot` y `.godot/` dentro de `sector-ng/` conservan esos nombres porque son obligatorios para Godot Engine.)
 
 ## Controles principales
 
@@ -26,3 +26,9 @@ Motor: Godot Engine 4.8.
 - `Click derecho` o `Z`/`X` — Girar cámara 360° (`Q` voltea 180°)
 - `F1` / `F2` / `F3` — Calidad / estilo visual / ocultar botones del HUD
 - `ESC` — Pausa y guardado de sesión
+
+## Estructura del proyecto
+
+- `SECTOR NG.exe` — Ejecutable lanzador con icono oficial.
+- `sector-ng/` — Proyecto principal del juego (escenas, scripts, modelos 3D, branding).
+- `herramientas/` — Utilidades de desarrollo (lanzador del editor y código fuente del ejecutable).
