@@ -1,0 +1,14 @@
+# Cache y archivos temporales de Godot
+.godot/
+sector-ng/.godot/
+*.tmp
+*.log
+
+# Configuraciones locales de exportacion / editor
+export_presets.cfg
+.import/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+Desktop.ini

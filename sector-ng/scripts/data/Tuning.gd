@@ -1,0 +1,77 @@
+class_name Tuning
+extends RefCounted
+
+# Open neighborhood world bounds
+const WORLD_SIZE_X := 96.0
+const WORLD_SIZE_Z := 78.0
+const WALL_HEIGHT := 3.15
+const WALL_THICKNESS := 0.28
+const WINDOW_SILL_HEIGHT := 1.02
+const WINDOW_HEIGHT := 1.28
+
+# Base building
+const BARRICADE_SCRAP_COST := 15
+
+# Project Zomboid inspired 3/4 lateral angled camera
+const CAM_PITCH_DEG := 39.0
+const CAM_YAW_DEG := 36.0
+const CAM_DIST_DEFAULT := 17.0
+const CAM_DIST_MIN := 10.5
+const CAM_DIST_MAX := 27.0
+const CAM_FOLLOW_SMOOTH := 6.8
+const CAM_LOOK_AHEAD := 2.0
+const CAM_ROT_STEP_DEG := 45.0
+const CAM_FOV := 38.0
+
+# Player physics & controls
+const PLAYER_RADIUS := 0.34
+const PLAYER_HEIGHT_STAND := 1.74
+const PLAYER_HEIGHT_CROUCH := 1.18
+const PLAYER_WALK_SPEED := 4.2
+const PLAYER_SPRINT_SPEED := 7.0
+const PLAYER_CROUCH_SPEED := 2.25
+const STAMINA_MAX := 100.0
+const STAMINA_DRAIN_SPRINT := 26.0
+const STAMINA_REGEN := 18.0
+const STAMINA_REGEN_CROUCH := 26.0
+const HP_MAX := 100.0
+const MEDKIT_HEAL := 48.0
+
+const STEP_INTERVAL_WALK := 0.43
+const STEP_INTERVAL_SPRINT := 0.27
+const STEP_INTERVAL_CROUCH := 0.67
+const NOISE_WALK := 4.8
+const NOISE_SPRINT := 11.4
+const NOISE_CROUCH := 1.65
+
+const INTERACT_RADIUS := 2.45
+const SHOVE_RADIUS := 2.35
+const SHOVE_IMPULSE := 26.0
+
+# Vision & concealment
+const VISION_MAX_RANGE := 20.5
+const VISION_MAX_RANGE_DARK := 9.8
+const VISION_CONE_HALF_RAD := 0.78
+const VISION_PERIPHERAL_RADIUS := 4.0
+const ROOF_FADE_SPEED := 6.8
+
+# Enemy AI
+const ENEMY_RADIUS := 0.34
+const ENEMY_SIGHT_RANGE := 12.8
+const ENEMY_SIGHT_ANGLE_RAD := 0.80
+const ENEMY_FLASHLIGHT_SPOT_BONUS := 1.38
+const ENEMY_CROUCH_SIGHT_FACTOR := 0.62
+const ENEMY_ATTACK_RANGE := 1.32
+const ENEMY_ATTACK_DAMAGE := 22.0
+const ENEMY_ATTACK_COOLDOWN := 1.05
+const ENEMY_DOOR_BANG_INTERVAL := 1.25
+const ENEMY_SUSPICIOUS_DURATION := 6.5
+const ENEMY_LOSE_TARGET_TIME := 7.0
+
+# Decoys & doors
+const DECOY_THROW_SPEED := 11.8
+const DECOY_UP_SPEED := 4.5
+const DECOY_SOUND_RADIUS := 14.5
+const DOOR_OPEN_SLOW_NOISE := 3.2
+const DOOR_SLAM_NOISE := 11.5
+const PROP_BUMP_NOISE := 5.8
